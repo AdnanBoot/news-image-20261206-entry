@@ -260,21 +260,21 @@ def render_broadsheet(output_path: Path) -> None:
     gap = 14
 
     # Row 1: Lead (61%) + Hormuz (39%)
-    row1_h = 248
+    row1_h = 244
     lead_w = 590
     draw_story_panel(draw, (x0, y, x0 + lead_w, y + row1_h), LEAD_STORY, fonts)
     draw_story_panel(draw, (x0 + lead_w + gap, y, x1, y + row1_h), HORMUZ_STORY, fonts)
     y += row1_h + gap
 
     # Row 2: China Tunnel + Pakistan Mine (2 equal columns)
-    row2_h = 198
+    row2_h = 186
     half_w = (INNER_WIDTH - gap) // 2
     draw_story_panel(draw, (x0, y, x0 + half_w, y + row2_h), CHINA_STORY, fonts)
     draw_story_panel(draw, (x0 + half_w + gap, y, x1, y + row2_h), PAKISTAN_STORY, fonts)
     y += row2_h + gap
 
     # Row 3: Ukraine + Politics/Sarov + Markets (3 equal columns)
-    row3_h = 192
+    row3_h = 198
     third_w = (INNER_WIDTH - 2 * gap) // 3
     c1_x1 = x0 + third_w
     c2_x0 = c1_x1 + gap
@@ -289,13 +289,16 @@ def render_broadsheet(output_path: Path) -> None:
     footer_y1 = CANVAS_SIZE - 20
     draw.rectangle((x0, y, x1, footer_y1), fill=PALETTE["strip"], outline=PALETTE["rule"], width=1)
     draw.text((x0 + 12, y + 8), "WORLD, INDIA & SPORT BRIEFS", font=fonts["brief_head"], fill=PALETTE["ink"])
-    draw.line((x0 + 12, y + 26, x1 - 12, y + 26), fill=PALETTE["rule"], width=1)
+    src_note = "SOURCES: REUTERS, SIMPLELIFE, JABULANI, WH NEWS, MASSIVE.NEWS, DAILY JAGRAN"
+    sw = draw.textlength(src_note, font=fonts["stat_lbl"])
+    draw.text((x1 - 12 - sw, y + 9), src_note, font=fonts["stat_lbl"], fill=PALETTE["muted"])
+    draw.line((x0 + 12, y + 27, x1 - 12, y + 27), fill=PALETTE["rule"], width=1)
 
     col_mid = x0 + INNER_WIDTH // 2
     for idx, line in enumerate(FOOTER_BRIEFS_LEFT):
-        draw.text((x0 + 12, y + 32 + idx * 19), line, font=fonts["brief_body"], fill=PALETTE["body"])
+        draw.text((x0 + 12, y + 34 + idx * 20), line, font=fonts["brief_body"], fill=PALETTE["body"])
     for idx, line in enumerate(FOOTER_BRIEFS_RIGHT):
-        draw.text((col_mid + 8, y + 32 + idx * 19), line, font=fonts["brief_body"], fill=PALETTE["body"])
+        draw.text((col_mid + 8, y + 34 + idx * 20), line, font=fonts["brief_body"], fill=PALETTE["body"])
 
     img.save(output_path, format="PNG", optimize=True)
 

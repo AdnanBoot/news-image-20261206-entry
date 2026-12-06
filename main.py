@@ -9,7 +9,7 @@ from pathlib import Path
 import shutil
 import sys
 
-EXPECTED_SHA256 = "9f856570eb4f5621fcb5fa1602496d6b8f2c5d08e4e136f0b6006266b5d3203e"
+EXPECTED_SHA256 = "52db1ac0727665453aa55d77506f41f082e85aa8f051da78675cb98e48b46424"
 
 
 def file_sha256(path: Path) -> str:
